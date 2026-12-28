@@ -1,6 +1,6 @@
 {
   "name": "@xeplr/ui-tickets",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "The screens of @xeplr/tickets: raise a ticket of any kind the app registered, an inbox (raised by me, to approve, given to me, my teams), and one ticket with its steps, details and conversation. Model, controllers, dark designs with design checks, and one <TicketsPages> the app mounts behind its route",
   "type": "module",
   "main": "src/index.js",
