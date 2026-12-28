@@ -1,0 +1,46 @@
+{
+  "name": "@xeplr/ui-tickets",
+  "version": "0.0.0",
+  "description": "The screens of @xeplr/tickets: raise a ticket of any kind the app registered, an inbox (raised by me, to approve, given to me, my teams), and one ticket with its steps, details and conversation. Model, controllers, dark designs with design checks, and one <TicketsPages> the app mounts behind its route",
+  "type": "module",
+  "main": "src/index.js",
+  "files": [
+    "src/"
+  ],
+  "keywords": [
+    "tickets",
+    "helpdesk",
+    "requests",
+    "approval",
+    "react",
+    "hooks"
+  ],
+  "author": "xeplr",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Xeplr/xeplr-ui-tickets"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@xeplr/ui-factory": "^1.51.4",
+    "@xeplr/ui-utils": "^1.10.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-router-dom": "^6.0.0 || ^7.0.0"
+  },
+  "scripts": {
+    "test": "node --enable-source-maps --import=./test/jsx.mjs --test --test-concurrency=1 test/*.test.js"
+  },
+  "devDependencies": {
+    "@xeplr/base-apis": "^3.3.3",
+    "@xeplr/tickets": "^0.1.0",
+    "@xeplr/ui-utils": "^1.11.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  }
+}
