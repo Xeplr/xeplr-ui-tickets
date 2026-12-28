@@ -1,0 +1,150 @@
+/* @xeplr/ui-tickets — the ready-made designs. Every colour is a theme token
+   from @xeplr/ui-account's theme.css (dark fallbacks), so the screens follow
+   whichever theme the person picked. Every class starts xeplr-tickets-. */
+
+.xeplr-tickets {
+  color: var(--xeplr-text-primary, #e6e8ee);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.xeplr-tickets *, .xeplr-tickets *::before, .xeplr-tickets *::after { box-sizing: border-box; }
+
+.xeplr-tickets-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.xeplr-tickets-head h1 { font-size: 20px; font-weight: 600; margin: 0; }
+
+.xeplr-tickets-quiet { color: var(--xeplr-text-muted, #8a90a0); }
+.xeplr-tickets-empty { padding: 48px 0; text-align: center; }
+.xeplr-tickets-error {
+  color: var(--xeplr-danger, #f87171); background: var(--xeplr-danger-bg, rgba(248, 113, 113, 0.1));
+  border: 1px solid var(--xeplr-danger-border, rgba(248, 113, 113, 0.35)); border-radius: 6px; padding: 8px 12px; margin: 8px 0;
+}
+.xeplr-tickets-done {
+  color: var(--xeplr-success, #4ade80); background: var(--xeplr-success-bg, rgba(74, 222, 128, 0.1));
+  border: 1px solid var(--xeplr-success-border, rgba(74, 222, 128, 0.35)); border-radius: 6px; padding: 8px 12px; margin: 8px 0;
+}
+
+/* buttons and chips */
+.xeplr-tickets-btn {
+  height: 32px; padding: 0 14px; border-radius: 6px; cursor: pointer; font: inherit; white-space: nowrap;
+  background: var(--xeplr-bg-tertiary, #262a33); color: var(--xeplr-text-primary, #e6e8ee);
+  border: 1px solid var(--xeplr-border-primary, #333845);
+}
+.xeplr-tickets-btn:hover:not(:disabled) { background: var(--xeplr-bg-hover, #2e333d); }
+.xeplr-tickets-btn:disabled { opacity: 0.5; cursor: default; }
+.xeplr-tickets-btn--main { background: var(--xeplr-accent, #6366f1); color: var(--xeplr-accent-text, #fff); border-color: transparent; }
+.xeplr-tickets-btn--main:hover:not(:disabled) { background: var(--xeplr-accent-hover, #575ae6); }
+.xeplr-tickets-btn--quiet { background: transparent; color: var(--xeplr-text-secondary, #b5bac6); }
+.xeplr-tickets-link { background: none; border: 0; padding: 0; color: var(--xeplr-accent, #6366f1); cursor: pointer; font: inherit; }
+.xeplr-tickets-chip {
+  height: 28px; padding: 0 10px; border-radius: 14px; cursor: pointer; font: inherit; font-size: 13px; white-space: nowrap;
+  background: transparent; color: var(--xeplr-text-secondary, #b5bac6); border: 1px solid var(--xeplr-border-primary, #333845);
+}
+.xeplr-tickets-chip--on { background: var(--xeplr-bg-active, #30364a); color: var(--xeplr-text-primary, #e6e8ee); border-color: var(--xeplr-border-focus, #6366f1); }
+.xeplr-tickets-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.xeplr-tickets-status { display: flex; gap: 6px; }
+
+/* raise */
+.xeplr-tickets-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.xeplr-tickets-kinds > p { grid-column: 1 / -1; margin: 0; }
+.xeplr-tickets-kind {
+  display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 14px; border-radius: 8px; cursor: pointer; font: inherit;
+  background: var(--xeplr-bg-secondary, #1c1f26); color: inherit; border: 1px solid var(--xeplr-border-primary, #333845);
+}
+.xeplr-tickets-kind:hover { border-color: var(--xeplr-border-focus, #6366f1); }
+.xeplr-tickets-kind-label { font-weight: 600; font-size: 15px; }
+.xeplr-tickets-kind-blurb { color: var(--xeplr-text-secondary, #b5bac6); }
+.xeplr-tickets-kind-route { color: var(--xeplr-text-muted, #8a90a0); font-size: 12px; }
+.xeplr-tickets-raise-kind { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+/* inbox */
+.xeplr-tickets-inbox { display: grid; grid-template-columns: minmax(300px, 420px) 1fr; gap: 16px; align-items: start; }
+.xeplr-tickets-side, .xeplr-tickets-main { min-width: 0; }
+.xeplr-tickets-views { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--xeplr-border-primary, #333845); margin-bottom: 10px; }
+.xeplr-tickets-view {
+  background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 10px; cursor: pointer; font: inherit; white-space: nowrap;
+  color: var(--xeplr-text-secondary, #b5bac6);
+}
+.xeplr-tickets-view--on { color: var(--xeplr-text-primary, #e6e8ee); border-bottom-color: var(--xeplr-accent, #6366f1); }
+.xeplr-tickets-count {
+  margin-left: 6px; padding: 0 6px; border-radius: 9px; font-size: 12px;
+  background: var(--xeplr-badge-bg, #30364a); color: var(--xeplr-badge-text, #e6e8ee);
+}
+.xeplr-tickets-filters { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.xeplr-tickets input[type="search"], .xeplr-tickets textarea {
+  width: 100%; font: inherit; padding: 7px 10px; border-radius: 6px;
+  background: var(--xeplr-input-bg, #15171c); color: var(--xeplr-input-text, #e6e8ee); border: 1px solid var(--xeplr-input-border, #333845);
+}
+.xeplr-tickets input[type="search"] { height: 32px; }
+.xeplr-tickets input::placeholder, .xeplr-tickets textarea::placeholder { color: var(--xeplr-input-placeholder, #6b7180); }
+.xeplr-tickets input:focus, .xeplr-tickets textarea:focus { outline: none; border-color: var(--xeplr-border-focus, #6366f1); }
+.xeplr-tickets-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.xeplr-tickets-row {
+  width: 100%; display: flex; flex-direction: column; gap: 4px; text-align: left; padding: 10px 12px; border-radius: 8px; cursor: pointer; font: inherit;
+  background: var(--xeplr-bg-secondary, #1c1f26); color: inherit; border: 1px solid var(--xeplr-border-primary, #333845);
+}
+.xeplr-tickets-row:hover { background: var(--xeplr-bg-hover, #23272f); }
+.xeplr-tickets-row--on { border-color: var(--xeplr-border-focus, #6366f1); }
+.xeplr-tickets-row-top { display: flex; justify-content: space-between; gap: 8px; }
+.xeplr-tickets-row-title { font-weight: 500; }
+.xeplr-tickets-row-meta { color: var(--xeplr-text-muted, #8a90a0); font-size: 12px; }
+.xeplr-tickets-number { font-family: ui-monospace, monospace; color: var(--xeplr-text-secondary, #b5bac6); margin-right: 8px; }
+.xeplr-tickets-state { font-size: 12px; padding: 1px 8px; border-radius: 9px; border: 1px solid currentColor; }
+.xeplr-tickets-state--open { color: var(--xeplr-info, #60a5fa); }
+.xeplr-tickets-state--waiting { color: var(--xeplr-warning, #fbbf24); }
+.xeplr-tickets-state--done { color: var(--xeplr-success, #4ade80); }
+.xeplr-tickets-state--stopped { color: var(--xeplr-text-muted, #8a90a0); }
+.xeplr-tickets-late { color: var(--xeplr-danger, #f87171); }
+.xeplr-tickets-due { margin-left: 8px; font-size: 12px; color: var(--xeplr-text-secondary, #b5bac6); }
+
+/* one ticket */
+.xeplr-tickets-ticket {
+  position: relative; padding: 16px; border-radius: 8px;
+  background: var(--xeplr-bg-secondary, #1c1f26); border: 1px solid var(--xeplr-border-primary, #333845);
+}
+.xeplr-tickets-ticket-head h2 { font-size: 18px; margin: 8px 0 4px; }
+.xeplr-tickets-x {
+  position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 18px;
+  background: transparent; color: var(--xeplr-text-secondary, #b5bac6); border: 0;
+}
+.xeplr-tickets-x:hover { background: var(--xeplr-bg-hover, #2e333d); }
+.xeplr-tickets-steps { display: flex; list-style: none; padding: 0; margin: 14px 0; gap: 4px; }
+.xeplr-tickets-step {
+  flex: 1; text-align: center; padding: 6px 4px; font-size: 12px; border-radius: 4px;
+  background: var(--xeplr-bg-tertiary, #262a33); color: var(--xeplr-text-muted, #8a90a0);
+}
+.xeplr-tickets-step--done { color: var(--xeplr-success, #4ade80); }
+.xeplr-tickets-step--now { background: var(--xeplr-accent-muted, rgba(99, 102, 241, 0.2)); color: var(--xeplr-text-primary, #e6e8ee); font-weight: 600; }
+.xeplr-tickets-step--stopped { text-decoration: line-through; }
+.xeplr-tickets-panel {
+  display: flex; flex-direction: column; gap: 8px; padding: 12px; margin: 10px 0; border-radius: 8px;
+  background: var(--xeplr-bg-tertiary, #262a33); border: 1px solid var(--xeplr-border-primary, #333845);
+}
+.xeplr-tickets-panel .xeplr-tickets-actions { margin: 0; }
+.xeplr-tickets-give-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.xeplr-tickets-details { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin: 14px 0; }
+.xeplr-tickets-details dt { color: var(--xeplr-text-muted, #8a90a0); font-size: 12px; }
+.xeplr-tickets-details dd { margin: 2px 0 0; white-space: pre-wrap; }
+.xeplr-tickets-messages { list-style: none; padding: 0; margin: 14px 0; display: flex; flex-direction: column; gap: 8px; }
+.xeplr-tickets-msg time { color: var(--xeplr-text-muted, #8a90a0); font-size: 12px; margin-left: 8px; }
+.xeplr-tickets-msg--event { color: var(--xeplr-text-secondary, #b5bac6); font-size: 13px; padding-left: 12px; border-left: 2px solid var(--xeplr-border-primary, #333845); }
+.xeplr-tickets-msg--reply, .xeplr-tickets-msg--note {
+  padding: 10px 12px; border-radius: 8px; background: var(--xeplr-bg-primary, #15171c); border: 1px solid var(--xeplr-border-primary, #333845);
+}
+.xeplr-tickets-msg--note { border-color: var(--xeplr-warning, #fbbf24); border-style: dashed; }
+.xeplr-tickets-msg-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.xeplr-tickets-msg-body { white-space: pre-wrap; }
+.xeplr-tickets-tag { font-size: 11px; padding: 0 6px; border-radius: 4px; background: var(--xeplr-warning-bg, rgba(251, 191, 36, 0.12)); color: var(--xeplr-warning, #fbbf24); }
+.xeplr-tickets-compose { display: flex; flex-direction: column; gap: 8px; }
+.xeplr-tickets-compose--note textarea { border-style: dashed; border-color: var(--xeplr-warning, #fbbf24); }
+.xeplr-tickets-compose .xeplr-tickets-actions { margin: 0; }
+
+.xeplr-tickets-broken { padding: 16px; border: 1px solid var(--xeplr-danger, #f87171); border-radius: 8px; }
+.xeplr-tickets-broken h1 { font-size: 16px; margin: 0 0 8px; color: var(--xeplr-danger, #f87171); }
+
+/* a phone: one column; the open ticket takes the screen */
+@media (max-width: 760px) {
+  .xeplr-tickets-inbox { grid-template-columns: 1fr; }
+  .xeplr-tickets-inbox--open .xeplr-tickets-side { display: none; }
+  .xeplr-tickets input[type="search"], .xeplr-tickets textarea { font-size: 16px; }
+  .xeplr-tickets-btn { height: 40px; }
+}
